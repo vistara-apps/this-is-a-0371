@@ -1,0 +1,36 @@
+import React, { useState } from 'react'
+import Header from './components/Header'
+import Dashboard from './components/Dashboard'
+import AirdropAnalysis from './components/AirdropAnalysis'
+import TaskChecklists from './components/TaskChecklists'
+import PlatformGuides from './components/PlatformGuides'
+
+function App() {
+  const [activeTab, setActiveTab] = useState('dashboard')
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'dashboard':
+        return <Dashboard />
+      case 'analysis':
+        return <AirdropAnalysis />
+      case 'tasks':
+        return <TaskChecklists />
+      case 'guides':
+        return <PlatformGuides />
+      default:
+        return <Dashboard />
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-bg text-text-primary">
+      <Header activeTab={activeTab} setActiveTab={setActiveTab} />
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {renderContent()}
+      </main>
+    </div>
+  )
+}
+
+export default App
